@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "description": "Replace with the actual filesystem MCP server.",
+      "command": "npx",
+      "args": ["-y", "<filesystem-mcp-server>", "${workspaceFolder}"]
+    },
+    "github": {
+      "description": "Replace with the actual GitHub MCP server. Do not commit secrets.",
+      "command": "npx",
+      "args": ["-y", "<github-mcp-server>"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "database": {
+      "description": "Replace with the actual database MCP server. Production access is S3.",
+      "command": "npx",
+      "args": ["-y", "<database-mcp-server>", "${DATABASE_URL}"],
+      "env": {
+        "DATABASE_URL": "${DATABASE_URL}"
+      }
+    },
+    "playwright": {
+      "description": "Replace with the actual Playwright MCP server.",
+      "command": "npx",
+      "args": ["-y", "<playwright-mcp-server>"]
+    },
+    "design": {
+      "description": "Optional design tool MCP.",
+      "command": "node",
+      "args": ["path/to/design-mcp-server.js"],
+      "env": {
+        "DESIGN_TOOL_TOKEN": "${DESIGN_TOOL_TOKEN}"
+      }
+    }
+  }
+}

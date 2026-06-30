@@ -1,0 +1,24 @@
+name: AI OS Doctor
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run AI OS doctor
+        shell: pwsh
+        run: |
+          if (Test-Path "./scripts/doctor.ps1") {
+            ./scripts/doctor.ps1 -TargetPath .
+          } else {
+            Write-Error "scripts/doctor.ps1 is missing. Vendor the doctor script or run it from the ai-engineering-os tool repository."
+          }

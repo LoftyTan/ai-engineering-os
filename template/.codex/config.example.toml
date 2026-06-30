@@ -1,0 +1,17 @@
+[ai_os]
+entry = "AGENTS.md"
+core = "ai/"
+workflow = "ai/workflow.md"
+active_task = "ai/tasks/ACTIVE.md"
+risk_levels = "ai/control/risk-levels.md"
+tool_registry = "ai/tools/registry.md"
+
+[behavior]
+plan_required = true
+risk_classification_required = true
+approval_required_for_s2 = true
+approval_required_for_s3 = true
+allow_large_refactor = false
+
+[mcp]
+config = "ai/tools/mcp.example.json"
